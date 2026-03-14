@@ -1,10 +1,11 @@
 import { LogForm } from '../components/LogForm'
 import { DailyLogs } from '../components/DailyLogs'
+import { AddDeveloper } from '../components/AddDeveloper'
 import { useDevelopers } from '../hooks/useDevelopers'
 import { useLogs } from '../hooks/useLogs'
 
 export function Dashboard() {
-  const { developers, loading: devsLoading } = useDevelopers()
+  const { developers, loading: devsLoading, createDeveloper } = useDevelopers()
   const { logs, loading: logsLoading, submitting, submitLog } = useLogs()
 
   if (devsLoading) {
@@ -28,6 +29,9 @@ export function Dashboard() {
           onSubmit={submitLog}
           submitting={submitting}
         />
+        <div className="mt-3">
+          <AddDeveloper onCreate={createDeveloper} />
+        </div>
       </section>
 
       <section>
