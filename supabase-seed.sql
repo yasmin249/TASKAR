@@ -9,108 +9,133 @@ insert into developers (name, email) values
   ('Neha', 'neha@example.com')
 on conflict do nothing;
 
--- Insert 30 days of logs for all developers
--- We'll use a DO block to generate data programmatically
-
+-- Insert 30 days of logs using flat arrays to avoid PG multidimensional issues
 do $$
 declare
   dev record;
   d date;
-  statuses text[] := array['productive', 'average', 'blocked'];
-  done_items text[][] := array[
-    array['Built authentication API endpoints', 'Fixed pagination bug on dashboard', 'Deployed v2.3 to staging'],
-    array['Refactored billing module', 'Added unit tests for payment flow', 'Code review for PR #142'],
-    array['Set up CI/CD pipeline for microservice', 'Migrated user table to new schema'],
-    array['Designed new onboarding flow', 'Wrote API docs for partners endpoint', 'Fixed CORS issue on prod'],
-    array['Implemented search indexing', 'Optimized database queries for reports page'],
-    array['Built CSV export feature', 'Fixed timezone bug in scheduling', 'Updated dependencies'],
-    array['Added rate limiting to API', 'Wrote integration tests for auth'],
-    array['Created admin role permissions', 'Fixed memory leak in websocket handler', 'Reviewed 3 PRs'],
-    array['Built notification system', 'Added Slack integration for alerts'],
-    array['Migrated to new logging service', 'Fixed N+1 query in product listing', 'Sprint planning']
+  s text;
+  done_pool text[] := array[
+    'Built authentication API endpoints',
+    'Fixed pagination bug on dashboard',
+    'Deployed v2.3 to staging',
+    'Refactored billing module',
+    'Added unit tests for payment flow',
+    'Code review for PR #142',
+    'Set up CI/CD pipeline for microservice',
+    'Migrated user table to new schema',
+    'Designed new onboarding flow',
+    'Wrote API docs for partners endpoint',
+    'Fixed CORS issue on prod',
+    'Implemented search indexing',
+    'Optimized database queries for reports page',
+    'Built CSV export feature',
+    'Fixed timezone bug in scheduling',
+    'Updated dependencies',
+    'Added rate limiting to API',
+    'Wrote integration tests for auth',
+    'Created admin role permissions',
+    'Fixed memory leak in websocket handler',
+    'Reviewed 3 PRs',
+    'Built notification system',
+    'Added Slack integration for alerts',
+    'Migrated to new logging service',
+    'Fixed N+1 query in product listing',
+    'Sprint planning and backlog grooming',
+    'Resolved 5 Sentry errors in prod',
+    'Added input validation to forms',
+    'Wrote database migration for v3 schema',
+    'Pair programmed on checkout flow'
   ];
-  progress_items text[][] := array[
-    array['GST module integration', 'Writing tests for billing'],
-    array['Dashboard redesign', 'Performance optimization'],
-    array['API documentation', 'Setting up monitoring'],
-    array['User analytics feature', 'Database migration script'],
-    array['Mobile responsive fixes', 'Search improvements'],
-    array['Report generation module', 'Caching layer for API'],
-    array['Webhook system', 'Error tracking setup'],
-    array['Data export feature', 'Security audit fixes']
+  progress_pool text[] := array[
+    'GST module integration',
+    'Writing tests for billing',
+    'Dashboard redesign',
+    'Performance optimization',
+    'API documentation',
+    'Setting up monitoring',
+    'User analytics feature',
+    'Database migration script',
+    'Mobile responsive fixes',
+    'Search improvements',
+    'Report generation module',
+    'Caching layer for API',
+    'Webhook system',
+    'Error tracking setup',
+    'Data export feature',
+    'Security audit fixes'
   ];
-  blocker_items text[] := array[
-    '', '', '', '', '',
+  blocker_pool text[] := array[
     'Waiting on design approval for new UI',
     'Blocked by DevOps on staging access',
-    '',
     'Need API keys from third-party vendor',
-    '', '', '',
     'Waiting on product spec clarification',
-    '', '',
     'CI pipeline flaky — failing intermittently',
-    '', '', '', ''
+    'Waiting on external dependency',
+    'Database migration needs DBA sign-off',
+    'Blocked on code review from lead'
   ];
-  tomorrow_items text[][] := array[
-    array['Continue GST integration', 'Start on invoice module'],
-    array['Fix remaining test failures', 'Deploy to production'],
-    array['Review PRs', 'Start sprint tasks'],
-    array['Finish API endpoints', 'Write documentation'],
-    array['Performance testing', 'Bug fixes from QA'],
-    array['Demo prep', 'Code cleanup']
+  tomorrow_pool text[] := array[
+    'Continue GST integration',
+    'Start on invoice module',
+    'Fix remaining test failures',
+    'Deploy to production',
+    'Review PRs',
+    'Start sprint tasks',
+    'Finish API endpoints',
+    'Write documentation',
+    'Performance testing',
+    'Bug fixes from QA',
+    'Demo prep',
+    'Code cleanup'
   ];
-  s text;
   done_text text;
   prog_text text;
   block_text text;
   tom_text text;
-  done_arr text[];
-  prog_arr text[];
-  tom_arr text[];
-  rand_idx int;
+  num_done int;
+  idx int;
 begin
-  for dev in select id, name from developers loop
+  for dev in select id from developers loop
     for d in select generate_series(current_date - interval '29 days', current_date, '1 day')::date as dt loop
-      -- Skip some days randomly (weekends / days off) ~15% skip rate
+      -- Skip ~15% of days (weekends/off days)
       if random() < 0.15 then
         continue;
       end if;
 
-      -- Pick random status (weighted: 60% productive, 25% average, 15% blocked)
+      -- Weighted status: 60% productive, 25% average, 15% blocked
       if random() < 0.60 then
         s := 'productive';
-      elsif random() < 0.75 then
+      elsif random() < 0.77 then
         s := 'average';
       else
         s := 'blocked';
       end if;
 
-      -- Pick random done items (1-3 items)
-      rand_idx := floor(random() * array_length(done_items, 1)) + 1;
-      done_arr := done_items[rand_idx];
-      done_text := array_to_string(done_arr[1:1 + floor(random() * least(array_length(done_arr, 1), 3))::int], E'\n');
+      -- Build done_today: 1-3 random items
+      num_done := 1 + floor(random() * 3)::int;
+      done_text := '';
+      for i in 1..num_done loop
+        idx := 1 + floor(random() * array_length(done_pool, 1))::int;
+        if i > 1 then done_text := done_text || E'\n'; end if;
+        done_text := done_text || done_pool[idx];
+      end loop;
 
-      -- Pick random in-progress
-      rand_idx := floor(random() * array_length(progress_items, 1)) + 1;
-      prog_arr := progress_items[rand_idx];
-      prog_text := prog_arr[1 + floor(random() * array_length(prog_arr, 1))::int];
-      if prog_text is null then prog_text := prog_arr[1]; end if;
+      -- Pick one in-progress item
+      idx := 1 + floor(random() * array_length(progress_pool, 1))::int;
+      prog_text := progress_pool[idx];
 
-      -- Pick random blocker (mostly empty)
-      rand_idx := floor(random() * array_length(blocker_items, 1)) + 1;
-      block_text := blocker_items[rand_idx];
-      if block_text = '' then block_text := null; end if;
-
-      -- Pick random tomorrow
-      rand_idx := floor(random() * array_length(tomorrow_items, 1)) + 1;
-      tom_arr := tomorrow_items[rand_idx];
-      tom_text := tom_arr[1 + floor(random() * array_length(tom_arr, 1))::int];
-      if tom_text is null then tom_text := tom_arr[1]; end if;
-
-      -- If blocked status, ensure there's a blocker
-      if s = 'blocked' and block_text is null then
-        block_text := 'Waiting on external dependency';
+      -- Blocker: ~20% chance (always if blocked)
+      if s = 'blocked' or random() < 0.2 then
+        idx := 1 + floor(random() * array_length(blocker_pool, 1))::int;
+        block_text := blocker_pool[idx];
+      else
+        block_text := null;
       end if;
+
+      -- Pick one tomorrow item
+      idx := 1 + floor(random() * array_length(tomorrow_pool, 1))::int;
+      tom_text := tomorrow_pool[idx];
 
       insert into daily_logs (developer_id, date, done_today, in_progress, blockers, tomorrow, status, created_at)
       values (
