@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { LogForm } from '../components/LogForm'
 import { DailyLogs } from '../components/DailyLogs'
 import { AddDeveloper } from '../components/AddDeveloper'
@@ -18,9 +19,17 @@ export function Dashboard() {
 
   return (
     <div className="max-w-xl mx-auto px-6 py-10">
-      <header className="mb-10">
-        <h1 className="text-lg font-medium tracking-tight">Watcher</h1>
-        <p className="text-sm text-[var(--color-text-secondary)]">Daily developer progress</p>
+      <header className="mb-10 flex items-center justify-between">
+        <div>
+          <h1 className="text-lg font-medium tracking-tight">Watcher</h1>
+          <p className="text-sm text-[var(--color-text-secondary)]">Daily developer progress</p>
+        </div>
+        <Link
+          to="/admin"
+          className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors"
+        >
+          Admin →
+        </Link>
       </header>
 
       <section className="mb-12">
