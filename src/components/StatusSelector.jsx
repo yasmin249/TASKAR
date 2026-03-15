@@ -10,13 +10,13 @@ export function StatusSelector({ value, onChange }) {
       <label className="block text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-1.5">
         Status
       </label>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-2.5 sm:gap-3">
         {OPTIONS.map(opt => (
           <button
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
-            className={`flex items-center gap-2.5 px-5 py-2.5 rounded-md border text-base transition-colors cursor-pointer ${
+            className={`flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-md border text-sm sm:text-base transition-colors cursor-pointer ${
               value === opt.value
                 ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
                 : 'border-[var(--color-border)] bg-white text-[var(--color-text)] hover:border-[var(--color-text-secondary)]'

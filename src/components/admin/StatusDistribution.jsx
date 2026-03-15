@@ -29,16 +29,16 @@ export function StatusDistribution({ logs }) {
       <h3 className="text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-5">
         Status distribution
       </h3>
-      <div className="flex items-center gap-8">
-        <div className="w-44 h-44">
+      <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+        <div className="w-36 h-36 sm:w-44 sm:h-44">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={data}
                 cx="50%"
                 cy="50%"
-                innerRadius={35}
-                outerRadius={65}
+                innerRadius={28}
+                outerRadius={55}
                 dataKey="value"
                 stroke="none"
               >
@@ -53,9 +53,9 @@ export function StatusDistribution({ logs }) {
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-2 sm:space-y-3">
           {data.map(d => (
-            <div key={d.name} className="flex items-center gap-2.5 text-base">
+            <div key={d.name} className="flex items-center gap-2.5 text-sm sm:text-base">
               <span className="w-3 h-3 rounded-full" style={{ background: d.color }} />
               <span className="text-[var(--color-text)]">{d.name}</span>
               <span className="text-[var(--color-text-secondary)]">

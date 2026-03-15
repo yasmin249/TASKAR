@@ -22,11 +22,11 @@ export function Admin() {
   const devCount = new Set(logs.map(l => l.developer_id)).size
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-12">
-      <header className="mb-10 flex items-center justify-between">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <header className="mb-8 sm:mb-10 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Admin</h1>
-          <p className="text-base text-[var(--color-text-secondary)]">Team progress overview</p>
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Admin</h1>
+          <p className="text-sm sm:text-base text-[var(--color-text-secondary)]">Team progress overview</p>
         </div>
         <Link
           to="/"
@@ -36,7 +36,7 @@ export function Admin() {
         </Link>
       </header>
 
-      <section className="mb-10">
+      <section className="mb-8 sm:mb-10">
         <Filters
           developers={developers}
           filters={filters}
@@ -51,25 +51,25 @@ export function Admin() {
       ) : (
         <>
           {/* Summary */}
-          <div className="flex gap-10 mb-10">
+          <div className="flex gap-8 sm:gap-10 mb-8 sm:mb-10">
             <div>
-              <span className="text-3xl font-semibold">{logCount}</span>
+              <span className="text-2xl sm:text-3xl font-semibold">{logCount}</span>
               <p className="text-sm text-[var(--color-text-secondary)]">Total logs</p>
             </div>
             <div>
-              <span className="text-3xl font-semibold">{devCount}</span>
+              <span className="text-2xl sm:text-3xl font-semibold">{devCount}</span>
               <p className="text-sm text-[var(--color-text-secondary)]">Developers</p>
             </div>
           </div>
 
           {/* Charts row */}
-          <div className="grid grid-cols-2 gap-10 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 mb-10 sm:mb-12">
             <StatusDistribution logs={logs} />
             <ActivityTimeline logs={logs} />
           </div>
 
           {/* Developer grid */}
-          <section className="mb-12">
+          <section className="mb-10 sm:mb-12">
             <DeveloperGrid logs={logs} />
           </section>
 

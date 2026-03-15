@@ -36,17 +36,17 @@ export function LogsTable({ logs }) {
         {logs.map((log, i) => (
           <div
             key={log.id}
-            className={`px-6 py-5 bg-white ${i !== logs.length - 1 ? 'border-b border-[var(--color-border)]' : ''}`}
+            className={`px-4 sm:px-6 py-4 sm:py-5 bg-white ${i !== logs.length - 1 ? 'border-b border-[var(--color-border)]' : ''}`}
           >
             {/* Header: name, status, date */}
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-lg font-medium">{log.developers?.name}</span>
-              <span className="text-base">{STATUS_EMOJI[log.status]} {STATUS_LABEL[log.status]}</span>
-              <span className="text-sm text-[var(--color-text-secondary)] ml-auto">{formatDate(log.date)}</span>
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+              <span className="text-base sm:text-lg font-medium">{log.developers?.name}</span>
+              <span className="text-sm sm:text-base">{STATUS_EMOJI[log.status]} {STATUS_LABEL[log.status]}</span>
+              <span className="text-sm text-[var(--color-text-secondary)] sm:ml-auto">{formatDate(log.date)}</span>
             </div>
 
             {/* Full log details */}
-            <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 sm:gap-y-4">
               <Section label="Done Today" text={log.done_today} />
               <Section label="In Progress" text={log.in_progress} />
               <Section label="Blockers" text={log.blockers} empty="None" highlight />

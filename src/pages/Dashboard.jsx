@@ -11,18 +11,18 @@ export function Dashboard() {
 
   if (devsLoading) {
     return (
-      <div className="max-w-2xl mx-auto px-6 py-16">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
         <p className="text-base text-[var(--color-text-secondary)]">Loading...</p>
       </div>
     )
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-6 py-12">
-      <header className="mb-12 flex items-center justify-between">
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <header className="mb-8 sm:mb-12 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Watcher</h1>
-          <p className="text-base text-[var(--color-text-secondary)]">Daily developer progress</p>
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">Watcher</h1>
+          <p className="text-sm sm:text-base text-[var(--color-text-secondary)]">Daily developer progress</p>
         </div>
         <Link
           to="/admin"
@@ -32,7 +32,7 @@ export function Dashboard() {
         </Link>
       </header>
 
-      <section className="mb-14">
+      <section className="mb-10 sm:mb-14">
         <LogForm
           developers={developers}
           onSubmit={submitLog}
