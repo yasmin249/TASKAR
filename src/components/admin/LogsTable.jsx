@@ -4,6 +4,12 @@ const STATUS_EMOJI = {
   blocked: '\u{1F534}',
 }
 
+const STATUS_LABEL = {
+  productive: 'Productive',
+  average: 'Average',
+  blocked: 'Blocked',
+}
+
 export function LogsTable({ logs }) {
   if (logs.length === 0) {
     return (
@@ -30,37 +36,48 @@ export function LogsTable({ logs }) {
         {logs.map((log, i) => (
           <div
             key={log.id}
-            className={`px-5 py-4 bg-white ${i !== logs.length - 1 ? 'border-b border-[var(--color-border)]' : ''}`}
+            className={`px-6 py-5 bg-white ${i !== logs.length - 1 ? 'border-b border-[var(--color-border)]' : ''}`}
           >
-            <div className="flex items-center gap-3 mb-1.5">
-              <span className="text-base font-medium">{log.developers?.name}</span>
-              <span>{STATUS_EMOJI[log.status]}</span>
+            {/* Header: name, status, date */}
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-lg font-medium">{log.developers?.name}</span>
+              <span className="text-base">{STATUS_EMOJI[log.status]} {STATUS_LABEL[log.status]}</span>
               <span className="text-sm text-[var(--color-text-secondary)] ml-auto">{formatDate(log.date)}</span>
             </div>
-            {log.done_today && (
-              <p className="text-base text-[var(--color-text)]">
-                {log.done_today.split('\n').filter(Boolean).map((l, j) => (
-                  <span key={j}>• {l}<br />(done today)</span>
-                ))}
-              </p>
-            )}
-            {log.in_progress && (
-              <p className="text-base text-[var(--color-text-secondary)]">
-                {log.in_progress.split('\n').filter(Boolean).map((l, j) => (
-                  <span key={j}>→ {l}<br />(in progress)</span>
-                ))}
-              </p>
-            )}
-            {log.blockers && (
-              <p className="text-base" style={{ color: 'var(--color-blocked)' }}>
-                {log.blockers.split('\n').filter(Boolean).map((l, j) => (
-                  <span key={j}>⚠ {l}<br /></span>
-                ))}
-              </p>
-            )}
+
+            {/* Full log details */}
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+              <Section label="Done Today" text={log.done_today} />
+              <Section label="In Progress" text={log.in_progress} />
+              <Section label="Blockers" text={log.blockers} empty="None" highlight />
+              <Section label="Tomorrow" text={log.tomorrow} />
+            </div>
           </div>
         ))}
       </div>
+    </div>
+  )
+}
+
+function Section({ label, text, empty, highlight }) {
+  const hasContent = text && text.trim()
+
+  return (
+    <div>
+      <p className="text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-1">
+        {label}
+      </p>
+      {hasContent ? (
+        <div className={highlight ? 'text-[var(--color-blocked)]' : ''}>
+          {text.split('\n').filter(Boolean).map((line, i) => (
+            <p key={i} className="text-base">{line}</p>
+          ))}
+        </div>
+      ) : (
+        <p className="text-base text-[var(--color-text-secondary)] italic">
+          {empty || '—'}
+        </p>
+      )}
     </div>
   )
 }
