@@ -26,7 +26,7 @@ export function AddDeveloper({ onCreate }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
+        className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors cursor-pointer"
       >
         + Add developer
       </button>
@@ -34,39 +34,39 @@ export function AddDeveloper({ onCreate }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex items-end gap-2 p-3 border border-[var(--color-border)] rounded-md bg-white">
+    <form onSubmit={handleSubmit} className="flex items-end gap-3 p-4 border border-[var(--color-border)] rounded-md bg-white">
       <div className="flex-1">
-        <label className="block text-xs tracking-wide uppercase text-[var(--color-text-secondary)] mb-1">Name</label>
+        <label className="block text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-1.5">Name</label>
         <input
           type="text"
           value={name}
           onChange={e => setName(e.target.value)}
           placeholder="Full name"
           autoFocus
-          className="w-full px-2 py-1.5 border border-[var(--color-border)] rounded text-sm focus:outline-none focus:border-[var(--color-accent)]"
+          className="w-full px-3 py-2 border border-[var(--color-border)] rounded text-base focus:outline-none focus:border-[var(--color-accent)]"
         />
       </div>
       <div className="flex-1">
-        <label className="block text-xs tracking-wide uppercase text-[var(--color-text-secondary)] mb-1">Email</label>
+        <label className="block text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-1.5">Email</label>
         <input
           type="email"
           value={email}
           onChange={e => setEmail(e.target.value)}
           placeholder="Optional"
-          className="w-full px-2 py-1.5 border border-[var(--color-border)] rounded text-sm focus:outline-none focus:border-[var(--color-accent)]"
+          className="w-full px-3 py-2 border border-[var(--color-border)] rounded text-base focus:outline-none focus:border-[var(--color-accent)]"
         />
       </div>
       <button
         type="submit"
         disabled={saving || !name.trim()}
-        className="px-3 py-1.5 bg-[var(--color-accent)] text-white text-sm rounded disabled:opacity-30 cursor-pointer"
+        className="px-4 py-2 bg-[var(--color-accent)] text-white text-base rounded disabled:opacity-30 cursor-pointer"
       >
         {saving ? '...' : 'Add'}
       </button>
       <button
         type="button"
         onClick={() => setOpen(false)}
-        className="px-2 py-1.5 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text)] cursor-pointer"
+        className="px-3 py-2 text-base text-[var(--color-text-secondary)] hover:text-[var(--color-text)] cursor-pointer"
       >
         Cancel
       </button>

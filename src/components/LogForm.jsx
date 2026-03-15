@@ -52,9 +52,9 @@ export function LogForm({ developers, onSubmit, submitting }) {
   })
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-[var(--color-text-secondary)]">{today}</p>
+        <p className="text-base text-[var(--color-text-secondary)]">{today}</p>
       </div>
 
       <DeveloperSelect
@@ -70,16 +70,16 @@ export function LogForm({ developers, onSubmit, submitting }) {
 
       <StatusSelector value={form.status} onChange={set('status')} />
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
         <button
           type="submit"
           disabled={submitting || !form.developer_id || !form.status}
-          className="px-6 py-2 bg-[var(--color-accent)] text-white text-sm rounded-md disabled:opacity-30 hover:opacity-90 transition-opacity cursor-pointer"
+          className="px-8 py-2.5 bg-[var(--color-accent)] text-white text-base rounded-md disabled:opacity-30 hover:opacity-90 transition-opacity cursor-pointer"
         >
           {submitting ? 'Saving...' : 'Submit'}
         </button>
         {toast && (
-          <span className="text-sm text-[var(--color-text-secondary)] animate-fade-in">
+          <span className="text-base text-[var(--color-text-secondary)] animate-fade-in">
             {toast}
           </span>
         )}
@@ -91,13 +91,13 @@ export function LogForm({ developers, onSubmit, submitting }) {
 function TextArea({ label, rows = 3, ...props }) {
   return (
     <div>
-      <label className="block text-xs tracking-wide uppercase text-[var(--color-text-secondary)] mb-1">
+      <label className="block text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-1.5">
         {label}
       </label>
       <textarea
         rows={rows}
         {...props}
-        className="w-full px-3 py-2 border border-[var(--color-border)] rounded-md text-sm resize-none focus:outline-none focus:border-[var(--color-accent)]"
+        className="w-full px-4 py-3 border border-[var(--color-border)] rounded-md text-base resize-none focus:outline-none focus:border-[var(--color-accent)]"
       />
     </div>
   )

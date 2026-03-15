@@ -9,16 +9,16 @@ export function LogCard({ log }) {
   const name = log.developers?.name || 'Unknown'
 
   return (
-    <div className="py-4 border-b border-[var(--color-border)] last:border-b-0">
+    <div className="py-5 border-b border-[var(--color-border)] last:border-b-0">
       <div className="flex items-center gap-2 mb-2">
-        <span className="font-medium text-sm">{name}</span>
+        <span className="font-medium text-base">{name}</span>
         <span>{status.emoji}</span>
       </div>
 
       {log.done_today && (
-        <div className="ml-1 mb-1">
+        <div className="ml-1 mb-1.5">
           {log.done_today.split('\n').filter(Boolean).map((line, i) => (
-            <p key={i} className="text-sm text-[var(--color-text)]">• {line}</p>
+            <p key={i} className="text-base text-[var(--color-text)]">• {line}</p>
           ))}
         </div>
       )}
@@ -26,15 +26,15 @@ export function LogCard({ log }) {
       {log.in_progress && (
         <div className="ml-1">
           {log.in_progress.split('\n').filter(Boolean).map((line, i) => (
-            <p key={i} className="text-sm text-[var(--color-text-secondary)]">→ {line}</p>
+            <p key={i} className="text-base text-[var(--color-text-secondary)]">→ {line}</p>
           ))}
         </div>
       )}
 
       {log.blockers && (
-        <div className="ml-1 mt-1">
+        <div className="ml-1 mt-1.5">
           {log.blockers.split('\n').filter(Boolean).map((line, i) => (
-            <p key={i} className="text-sm" style={{ color: STATUS_MAP.blocked.color }}>⚠ {line}</p>
+            <p key={i} className="text-base" style={{ color: STATUS_MAP.blocked.color }}>⚠ {line}</p>
           ))}
         </div>
       )}

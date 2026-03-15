@@ -1,4 +1,4 @@
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts'
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 
 const STATUS_COLORS = {
   productive: 'var(--color-productive)',
@@ -7,7 +7,6 @@ const STATUS_COLORS = {
 }
 
 export function ActivityTimeline({ logs }) {
-  // Group logs by date, count statuses
   const byDate = {}
   logs.forEach(log => {
     if (!byDate[log.date]) byDate[log.date] = { date: log.date, productive: 0, average: 0, blocked: 0, total: 0 }
@@ -26,29 +25,29 @@ export function ActivityTimeline({ logs }) {
 
   return (
     <div>
-      <h3 className="text-xs tracking-wide uppercase text-[var(--color-text-secondary)] mb-4">
+      <h3 className="text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-5">
         Daily activity
       </h3>
-      <div className="h-48">
+      <div className="h-56">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} barGap={0}>
             <XAxis
               dataKey="date"
               tickFormatter={formatDate}
-              tick={{ fontSize: 11, fill: 'var(--color-text-secondary)' }}
+              tick={{ fontSize: 12, fill: 'var(--color-text-secondary)' }}
               axisLine={{ stroke: 'var(--color-border)' }}
               tickLine={false}
             />
             <YAxis
               allowDecimals={false}
-              tick={{ fontSize: 11, fill: 'var(--color-text-secondary)' }}
+              tick={{ fontSize: 12, fill: 'var(--color-text-secondary)' }}
               axisLine={false}
               tickLine={false}
-              width={24}
+              width={28}
             />
             <Tooltip
               labelFormatter={formatDate}
-              contentStyle={{ fontSize: '12px', border: '1px solid var(--color-border)', borderRadius: '6px' }}
+              contentStyle={{ fontSize: '14px', border: '1px solid var(--color-border)', borderRadius: '6px' }}
             />
             <Bar dataKey="productive" stackId="status" fill={STATUS_COLORS.productive} radius={[0, 0, 0, 0]} />
             <Bar dataKey="average" stackId="status" fill={STATUS_COLORS.average} />

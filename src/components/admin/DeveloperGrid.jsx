@@ -1,9 +1,3 @@
-const STATUS_EMOJI = {
-  productive: '\u{1F7E2}',
-  average: '\u{1F7E1}',
-  blocked: '\u{1F534}',
-}
-
 const STATUS_COLOR = {
   productive: 'var(--color-productive)',
   average: 'var(--color-average)',
@@ -11,7 +5,6 @@ const STATUS_COLOR = {
 }
 
 export function DeveloperGrid({ logs }) {
-  // Group by developer, show latest status + stats
   const byDev = {}
   logs.forEach(log => {
     const name = log.developers?.name || 'Unknown'
@@ -28,23 +21,21 @@ export function DeveloperGrid({ logs }) {
 
   return (
     <div>
-      <h3 className="text-xs tracking-wide uppercase text-[var(--color-text-secondary)] mb-4">
+      <h3 className="text-sm font-medium tracking-wide uppercase text-[var(--color-text-secondary)] mb-5">
         Per developer
       </h3>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-4">
         {devs.map(dev => {
           const total = dev.logs.length
-          const latest = dev.logs.sort((a, b) => b.date.localeCompare(a.date))[0]
 
           return (
-            <div key={dev.name} className="p-4 border border-[var(--color-border)] rounded-md bg-white">
+            <div key={dev.name} className="p-5 border border-[var(--color-border)] rounded-md bg-white">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-sm font-medium">{dev.name}</span>
-                <span>{STATUS_EMOJI[latest.status]}</span>
+                <span className="text-base font-medium">{dev.name}</span>
               </div>
 
               {/* Status bar */}
-              <div className="flex h-1.5 rounded-full overflow-hidden mb-2">
+              <div className="flex h-2 rounded-full overflow-hidden mb-3">
                 {['productive', 'average', 'blocked'].map(s => {
                   const pct = (dev.statuses[s] / total) * 100
                   if (pct === 0) return null
@@ -57,9 +48,11 @@ export function DeveloperGrid({ logs }) {
                 })}
               </div>
 
-              <div className="flex gap-3 text-xs text-[var(--color-text-secondary)]">
+              <div className="flex gap-4 text-sm text-[var(--color-text-secondary)]">
                 <span>{total} log{total !== 1 ? 's' : ''}</span>
                 <span>{dev.statuses.productive} productive</span>
+                <span>{dev.statuses.average} average</span>
+                <span>{dev.statuses.blocked} blocked</span>
               </div>
             </div>
           )
